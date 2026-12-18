@@ -1,0 +1,12 @@
+* text=auto eol=lf
+
+# Book samples and images must never have line endings rewritten
+*.pdf binary
+*.epub binary
+*.docx binary
+*.fb2 binary
+*.rtf binary
+*.png binary
+*.ico binary
+*.icns binary
+*.jpg binary

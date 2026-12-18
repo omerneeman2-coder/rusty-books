@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Rusty Books",
+  "version": "1.0.0",
+  "identifier": "com.rustybooks.app",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Rusty Books",
+        "width": 1320,
+        "height": 860,
+        "minWidth": 900,
+        "minHeight": 600,
+        "center": true,
+        "backgroundColor": "#141416",
+        "dragDropEnabled": true,
+        "additionalBrowserArgs": "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection,SpareRendererForSitePerProcess,CalculateNativeWinOcclusion --enable-features=NetworkServiceInProcess2,NetworkServiceInProcess --disable-gpu --in-process-gpu --renderer-process-limit=1 --disable-background-networking --disable-component-update --disable-extensions"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' ipc: http://ipc.localhost; img-src 'self' data: blob: rbook: http://rbook.localhost; style-src 'self' 'unsafe-inline' rbook: http://rbook.localhost; font-src 'self' data: rbook: http://rbook.localhost; connect-src 'self' ipc: http://ipc.localhost rbook: http://rbook.localhost; media-src 'self' rbook: http://rbook.localhost; worker-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval'; frame-src 'self' about: blob:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Rusty Books",
+    "category": "Productivity",
+    "shortDescription": "Your books. Your library. Your computer.",
+    "longDescription": "Rusty Books is an offline-first personal e-book library and reader. Import PDF, EPUB, MOBI, AZW, FB2, TXT, RTF, HTML and Markdown books, organise them into series and collections, and read them without any account or internet connection.",
+    "copyright": "Rusty Books",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": { "type": "embedBootstrapper" },
+      "nsis": {
+        "installMode": "currentUser",
+        "displayLanguageSelector": false,
+        "installerIcon": "icons/icon.ico"
+      }
+    }
+  }
+}

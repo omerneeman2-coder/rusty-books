@@ -1,0 +1,129 @@
+<div align="center">
+
+<img src="app-icon.svg" width="96" alt="Rusty Books icon">
+
+# Rusty Books
+
+**Your books. Your library. Your computer.**
+
+A fast, lightweight, offline e-book library and reader for Windows, built in Rust.
+
+[**⬇ Download for Windows**](https://github.com/omerneeman2-coder/rusty-books/releases/latest) · [Features](#features) · [Screenshots](#screenshots) · [Build from source](#build-from-source)
+
+![Library](docs/screenshots/library.png)
+
+</div>
+
+## Why Rusty Books?
+
+- **Small and light.** The installer is about 9 MB. The Rust backend uses about 8 MB of RAM, and the whole app uses about 95 MB while you browse your library, as Windows Task Manager counts it. In the background it trims itself to about 60 MB.
+- **Built in Rust.** Importing, metadata extraction, format conversion and the database all run in native Rust code ([Tauri 2](https://tauri.app)), not in a bundled browser like Electron.
+- **100% offline.** No accounts, no cloud, no telemetry, no CDN. Everything the app needs, including the PDF engine and fonts, ships inside it. Your library and reading activity never leave your computer.
+- **Your files stay yours.** Books are read where they are, or copied into a library folder if you prefer. Removing a book from the library never deletes the original file.
+- **Handles big libraries.** The library views are virtualized and imports run in the background, so thousands of books stay smooth. The test suite imports 1,500 books.
+- **Hebrew and RTL support.** Right-to-left books open right to left, arrow keys follow the reading direction, and encodings such as windows-1255 Hebrew or windows-1251 Cyrillic are detected automatically.
+
+## Features
+
+**Library**
+- Grid, compact list and detailed list layouts
+- Search by title, author or description; sort by title, author, date added or progress; filter by format, author, collection or status
+- Sections for All Books, Recently Added, Currently Reading, Finished, Favorites, Series, Collections and Authors
+- Right-click menu: open, add to series or collection, edit metadata, mark as finished, favorite, show in Explorer, remove
+- Multi-select with Ctrl/Shift-click
+
+**Import**
+- Drag and drop files or whole folders, or use the file picker (Ctrl+O)
+- **Formats:** PDF, EPUB, MOBI, AZW, AZW3, FB2, TXT, RTF, HTML, Markdown
+- Title, author, cover, description, publisher, language and ISBN are extracted automatically and can be edited by hand
+- Broken or unsupported files get a clear message instead of a crash. DRM-protected Kindle files are detected and reported.
+
+**Series and collections**
+- Create, rename and delete them. Deleting one keeps its books.
+- Reading order, series numbers (1, 2, 2.5…), custom cover and description
+- A book can be in as many collections as you like
+
+**PDF reader**
+- Zoom (opens at 89%), fit width, fit page and Ctrl+mouse-wheel zoom
+- Page thumbnails, document outline, full-text search with highlights
+- Bookmarks, and it reopens where you left off
+- Arrow keys, Page Up/Down and Space turn pages; Home/End jump to the start or end
+
+**EPUB and every other format**
+- Reflowable text with a table of contents
+- Font, font size, line spacing and page width settings
+- Light, sepia, dark and black themes
+- Bookmarks, a progress slider, and it remembers your position
+
+## Screenshots
+
+| Series | PDF reader with thumbnails |
+|---|---|
+| ![Series](docs/screenshots/series.png) | ![PDF reader](docs/screenshots/pdf-reader.png) |
+| **EPUB reader** | **Hebrew book, right to left** |
+| ![EPUB reader](docs/screenshots/epub-reader.png) | ![Hebrew RTL](docs/screenshots/hebrew-rtl.png) |
+| **Detailed list** | |
+| ![Detailed list](docs/screenshots/list.png) | |
+
+## Install
+
+1. Download `Rusty Books_1.0.0_x64-setup.exe` from the [latest release](https://github.com/omerneeman2-coder/rusty-books/releases/latest).
+2. Run it. It installs for your user only, with no admin rights needed, and adds a Start menu entry. The last page has a desktop-shortcut checkbox.
+
+**Requirements:** Windows 10 or 11 (64-bit). The app uses Microsoft Edge WebView2, which Windows 10 and 11 normally already have. If it's missing, the installer downloads it once.
+
+> Windows SmartScreen may warn about an unknown publisher, because the installer isn't code-signed. Click **More info → Run anyway**.
+
+Your library is stored in `%APPDATA%\com.rustybooks.app` (`library.db` and `covers\`, plus a `Library\` folder if you turn on copy mode).
+
+## Build from source
+
+**You need:**
+- [Rust](https://rustup.rs) with the MSVC toolchain
+- [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with the "Desktop development with C++" workload
+- [Node.js](https://nodejs.org) 20 or newer
+
+```powershell
+git clone https://github.com/omerneeman2-coder/rusty-books.git
+cd rusty-books
+npm install
+npm run tauri dev       # run in development mode
+npm run tauri build     # release build + NSIS installer in src-tauri/target/release/bundle/nsis
+```
+
+Run the backend tests:
+
+```powershell
+cd src-tauri
+cargo test
+```
+
+Create sample books for testing (EPUB, Hebrew RTL EPUB, PDF, FB2, TXT, MD, HTML, RTF, plus a broken file and an unsupported one). A set of them is already in [`samples/`](samples):
+
+```powershell
+cd src-tauri
+cargo run --example make_samples -- ../samples
+```
+
+> If the MSVC linker fails with `LNK1104` because the project sits in a very long folder path, set a short build folder first, for example: `$env:CARGO_TARGET_DIR = "C:\rbt"`.
+
+## How it works
+
+| Area | Where |
+|---|---|
+| Database (SQLite, WAL, migrations, transactions) | [`src-tauri/src/db.rs`](src-tauri/src/db.rs) |
+| Import pipeline (background thread, folders, duplicate check, copy or reference) | [`src-tauri/src/import.rs`](src-tauri/src/import.rs) |
+| Metadata extraction and conversion for each format | [`src-tauri/src/formats/`](src-tauri/src/formats) |
+| Cover thumbnails | [`src-tauri/src/covers.rs`](src-tauri/src/covers.rs) |
+| `rbook://` local protocol (covers, files, EPUB resources, path-traversal safe) | [`src-tauri/src/protocol.rs`](src-tauri/src/protocol.rs) |
+| Commands the UI calls | [`src-tauri/src/commands.rs`](src-tauri/src/commands.rs) |
+| Library UI, series, collections, authors | [`src/components/`](src/components) |
+| Readers (bundled pdf.js for PDF, reflowable reader for everything else) | [`src/reader/`](src/reader) |
+
+**Stack:** Rust, Tauri 2, SQLite (rusqlite), React 19, TypeScript, Vite, pdf.js.
+
+**Memory:** GPU compositing is turned off in WebView2 because it alone used about 250 MB. The PDF reader keeps only the pages near the screen rendered and frees the rest. The PDF engine loads only when you open a book, and when the window is in the background the app asks WebView2 to trim its memory.
+
+## License
+
+[MIT](LICENSE)

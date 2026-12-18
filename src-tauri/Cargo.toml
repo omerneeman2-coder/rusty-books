@@ -1,0 +1,49 @@
+[package]
+name = "rusty-books"
+version = "1.0.0"
+description = "Rusty Books — an offline-first personal e-book library and reader"
+authors = ["Rusty Books"]
+edition = "2021"
+rust-version = "1.80"
+
+[lib]
+name = "rusty_books_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.37", features = ["bundled"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+roxmltree = "0.20"
+mobi = "0.8"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "gif", "webp", "bmp"] }
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+chardetng = "1"
+encoding_rs = "0.8"
+walkdir = "2"
+regex = "1"
+base64 = "0.22"
+thiserror = "2"
+percent-encoding = "2"
+log = "0.4"
+
+[target.'cfg(windows)'.dependencies]
+# Same versions Tauri's webview layer uses; needed to lower WebView2's memory target in the background.
+webview2-com = "0.39"
+windows-core = "0.62"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+strip = true
+panic = "unwind"

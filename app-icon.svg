@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2622"/>
+      <stop offset="1" stop-color="#17151a"/>
+    </linearGradient>
+    <linearGradient id="rust" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8875a"/>
+      <stop offset="1" stop-color="#b6482a"/>
+    </linearGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="url(#bg)"/>
+  <rect x="64.5" y="64.5" width="895" height="895" rx="199.5" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="3"/>
+  <!-- three book spines -->
+  <rect x="262" y="262" width="120" height="500" rx="22" fill="#e9e2d6"/>
+  <rect x="402" y="232" width="134" height="530" rx="22" fill="url(#rust)"/>
+  <rect x="556" y="300" width="108" height="462" rx="22" fill="#8a9a8c"/>
+  <g transform="rotate(14 750 740)">
+    <rect x="686" y="290" width="112" height="470" rx="22" fill="#d9b071"/>
+  </g>
+  <rect x="424" y="300" width="90" height="12" rx="6" fill="#ffffff" fill-opacity="0.55"/>
+  <rect x="424" y="680" width="90" height="12" rx="6" fill="#ffffff" fill-opacity="0.55"/>
+  <rect x="282" y="320" width="80" height="10" rx="5" fill="#17151a" fill-opacity="0.25"/>
+  <rect x="236" y="776" width="560" height="22" rx="11" fill="#ffffff" fill-opacity="0.16"/>
+</svg>

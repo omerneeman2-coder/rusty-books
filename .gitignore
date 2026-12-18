@@ -1,0 +1,23 @@
+# Dependencies and build output
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+
+# Copied from node_modules by `npm run assets`
+public/pdfjs/
+
+# Installers are published as GitHub Releases, not committed
+installer/
+*.exe
+*.msi
+
+# Machine-specific build settings
+src-tauri/.cargo/
+
+# Editors and OS files
+.vscode/
+.idea/
+*.log
+Thumbs.db
+.DS_Store
