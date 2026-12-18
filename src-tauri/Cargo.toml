@@ -1,6 +1,6 @@
 [package]
 name = "rusty-books"
-version = "1.1.0"
+version = "1.1.1"
 description = "Rusty Books — an offline-first personal e-book library and reader"
 authors = ["Rusty Books"]
 edition = "2021"

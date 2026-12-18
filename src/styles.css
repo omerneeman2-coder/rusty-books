@@ -56,9 +56,10 @@
   --text: #131211;
   --text-2: #4f4a44;
   --text-3: #8d867d;
-  --accent: #111214;
-  --accent-2: #2b2c30;
-  --accent-soft: rgba(17, 18, 20, 0.08);
+  --accent: #263d36;
+  --accent-2: #33514a;
+  --accent-soft: rgba(38, 61, 54, 0.12);
+  --forest: #263d36;
   --danger: #c0392b;
   --success: #2f7d55;
   --shadow: 0 24px 60px rgba(60, 40, 20, 0.14), 0 2px 8px rgba(60, 40, 20, 0.06);
@@ -72,6 +73,7 @@
   border-right: 0;
 }
 [data-theme="linen"] .page-title {
+  color: var(--forest);
   font-size: 46px;
   font-weight: 400;
   letter-spacing: -0.055em;
@@ -99,16 +101,25 @@
   opacity: 0.55;
 }
 [data-theme="linen"] .nav-item.active {
-  background: none;
+  background: rgba(38, 61, 54, 0.08);
+  color: var(--forest);
   font-weight: 600;
 }
 [data-theme="linen"] .nav-item.active svg {
-  color: var(--text);
+  color: var(--forest);
   opacity: 1;
 }
 [data-theme="linen"] .nav-item.active .name::before {
   content: "/ ";
-  color: var(--text-3);
+  color: var(--forest);
+  opacity: 0.6;
+}
+[data-theme="linen"] .brand {
+  color: var(--forest);
+}
+[data-theme="linen"] .segmented button.on {
+  background: var(--forest);
+  color: #f4eee7;
 }
 [data-theme="linen"] .btn,
 [data-theme="linen"] .input,
