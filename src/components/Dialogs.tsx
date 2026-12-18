@@ -329,6 +329,9 @@ function SettingsDialog({ onClose }: { onClose: () => void }) {
         <button className={theme === "light" ? "on" : ""} onClick={() => s.setSetting("theme", "light")} style={{ padding: "0 14px" }}>
           <Icon name="sun" size={14} /> &nbsp;Light
         </button>
+        <button className={theme === "linen" ? "on" : ""} onClick={() => s.setSetting("theme", "linen")} style={{ padding: "0 14px" }}>
+          <span style={{ width: 12, height: 12, borderRadius: 3, background: "#f4eee7", border: "1px solid rgba(0,0,0,.35)", display: "inline-block" }} /> &nbsp;Linen
+        </button>
       </div>
 
       <h4 style={{ margin: "4px 0 10px" }}>When importing books</h4>

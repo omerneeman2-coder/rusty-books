@@ -44,6 +44,95 @@
   color-scheme: light;
 }
 
+[data-theme="linen"] {
+  --bg: #f4eee7;
+  --bg-elev: #fbf8f4;
+  --bg-elev-2: #ece4da;
+  --bg-hover: rgba(20, 16, 12, 0.045);
+  --bg-active: rgba(20, 16, 12, 0.075);
+  --sidebar: #f4eee7;
+  --border: rgba(20, 16, 12, 0.08);
+  --border-strong: rgba(20, 16, 12, 0.15);
+  --text: #131211;
+  --text-2: #4f4a44;
+  --text-3: #8d867d;
+  --accent: #111214;
+  --accent-2: #2b2c30;
+  --accent-soft: rgba(17, 18, 20, 0.08);
+  --danger: #c0392b;
+  --success: #2f7d55;
+  --shadow: 0 24px 60px rgba(60, 40, 20, 0.14), 0 2px 8px rgba(60, 40, 20, 0.06);
+  --cover-shadow: 0 14px 30px rgba(60, 40, 20, 0.18), 0 1px 3px rgba(60, 40, 20, 0.12);
+  --scrim: rgba(40, 30, 20, 0.3);
+  color-scheme: light;
+}
+
+/* Editorial look for the linen theme: big light headlines, pill buttons, soft round cards */
+[data-theme="linen"] .sidebar {
+  border-right: 0;
+}
+[data-theme="linen"] .page-title {
+  font-size: 46px;
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+}
+[data-theme="linen"] .page-subtitle {
+  margin-top: 8px;
+}
+[data-theme="linen"] .brand {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+[data-theme="linen"] .section-title {
+  font-size: 21px;
+  font-weight: 450;
+  letter-spacing: -0.035em;
+}
+[data-theme="linen"] .nav-label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  font-size: 12px;
+}
+[data-theme="linen"] .nav-item svg {
+  opacity: 0.55;
+}
+[data-theme="linen"] .nav-item.active {
+  background: none;
+  font-weight: 600;
+}
+[data-theme="linen"] .nav-item.active svg {
+  color: var(--text);
+  opacity: 1;
+}
+[data-theme="linen"] .nav-item.active .name::before {
+  content: "/ ";
+  color: var(--text-3);
+}
+[data-theme="linen"] .btn,
+[data-theme="linen"] .input,
+[data-theme="linen"] .select,
+[data-theme="linen"] .segmented,
+[data-theme="linen"] .segmented button {
+  border-radius: 999px;
+}
+[data-theme="linen"] .btn {
+  padding: 0 16px;
+}
+[data-theme="linen"] .btn.primary {
+  padding: 0 20px;
+}
+[data-theme="linen"] .cover {
+  border-radius: 10px;
+}
+[data-theme="linen"] .dialog,
+[data-theme="linen"] .toast,
+[data-theme="linen"] .popover,
+[data-theme="linen"] .menu {
+  border-radius: 20px;
+}
+
 :root {
   --radius: 10px;
   --radius-sm: 7px;
