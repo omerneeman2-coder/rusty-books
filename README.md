@@ -21,7 +21,6 @@ A fast, lightweight, offline e-book library and reader for Windows, built in Rus
 - **100% offline.** No accounts, no cloud, no telemetry, no CDN. Everything the app needs, including the PDF engine and fonts, ships inside it. Your library and reading activity never leave your computer.
 - **Your files stay yours.** Books are read where they are, or copied into a library folder if you prefer. Removing a book from the library never deletes the original file.
 - **Handles big libraries.** The library views are virtualized and imports run in the background, so thousands of books stay smooth. The test suite imports 1,500 books.
-- **Hebrew and RTL support.** Right-to-left books open right to left, arrow keys follow the reading direction, and encodings such as windows-1255 Hebrew or windows-1251 Cyrillic are detected automatically.
 
 ## Features
 
@@ -60,10 +59,8 @@ A fast, lightweight, offline e-book library and reader for Windows, built in Rus
 | Series | PDF reader with thumbnails |
 |---|---|
 | ![Series](docs/screenshots/series.png) | ![PDF reader](docs/screenshots/pdf-reader.png) |
-| **EPUB reader** | **Hebrew book, right to left** |
-| ![EPUB reader](docs/screenshots/epub-reader.png) | ![Hebrew RTL](docs/screenshots/hebrew-rtl.png) |
-| **Detailed list** | |
-| ![Detailed list](docs/screenshots/list.png) | |
+| **EPUB reader** | **Detailed list** |
+| ![EPUB reader](docs/screenshots/epub-reader.png) | ![Detailed list](docs/screenshots/list.png) |
 
 ## Install
 
@@ -98,7 +95,7 @@ cd src-tauri
 cargo test
 ```
 
-Create sample books for testing (EPUB, Hebrew RTL EPUB, PDF, FB2, TXT, MD, HTML, RTF, plus a broken file and an unsupported one). A set of them is already in [`samples/`](samples):
+Create sample books for testing (EPUB, PDF, FB2, TXT, MD, HTML, RTF, plus a broken file and an unsupported one). A set of them is already in [`samples/`](samples):
 
 ```powershell
 cd src-tauri
