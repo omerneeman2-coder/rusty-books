@@ -1,0 +1,85 @@
+name: Linux install test
+
+# Installs the released Linux packages on real distributions, exactly as the README tells people to,
+# and checks that every library the app needs is present. Start it by hand from the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to test (for example v1.2.0)"
+        required: true
+
+jobs:
+  deb:
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["ubuntu:22.04", "ubuntu:24.04", "debian:12", "linuxmint/mint22-amd64"]
+    runs-on: ubuntu-latest
+    container: ${{ matrix.image }}
+    steps:
+      - name: Download
+        run: |
+          apt-get update -qq && apt-get install -y -qq curl ca-certificates >/dev/null
+          V="${TAG#v}"; F="Rusty.Books_${V}_amd64.deb"
+          curl -fsSL -o "$F" "https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${F}"
+          echo "F=$F" >> "$GITHUB_ENV"
+        env: { TAG: "${{ inputs.tag }}" }
+      - name: Install as the README says
+        run: apt-get install -y "./$F"
+      - name: Check libraries
+        run: |
+          BIN=$(command -v rusty-books || ls /usr/bin/*usty*)
+          echo "binary: $BIN"
+          ! ldd "$BIN" | grep "not found"
+
+  rpm:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: "fedora:41"
+            install: "dnf install -y"
+          - image: "fedora:latest"
+            install: "dnf install -y"
+          - image: "opensuse/tumbleweed"
+            install: "zypper --non-interactive install --allow-unsigned-rpm"
+    runs-on: ubuntu-latest
+    container: ${{ matrix.image }}
+    steps:
+      - name: Download
+        run: |
+          V="${TAG#v}"; F="Rusty.Books-${V}-1.x86_64.rpm"
+          curl -fsSL -o "$F" "https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${F}"
+          echo "F=$F" >> "$GITHUB_ENV"
+        env: { TAG: "${{ inputs.tag }}" }
+      - name: Install
+        run: ${{ matrix.install }} "./$F"
+      - name: Check libraries
+        run: |
+          BIN=$(command -v rusty-books || ls /usr/bin/*usty*)
+          echo "binary: $BIN"
+          ! ldd "$BIN" | grep "not found"
+
+  appimage:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Download
+        run: |
+          V="${TAG#v}"; F="Rusty.Books_${V}_amd64.AppImage"
+          curl -fsSL -o "$F" "https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${F}"
+          chmod +x "$F"
+          echo "F=$F" >> "$GITHUB_ENV"
+        env: { TAG: "${{ inputs.tag }}" }
+      - name: Run it with nothing extra installed
+        run: |
+          sudo apt-get install -y -qq xvfb >/dev/null
+          export DISPLAY=:99; Xvfb :99 & sleep 2
+          ( timeout 20 "./$F" > out.txt 2>&1; echo "exit=$?" >> out.txt ) || true
+          cat out.txt
+          if grep -qi "fuse" out.txt; then echo "::warning::AppImage needs FUSE on ${{ matrix.os }}"; exit 1; fi
+          grep -q "exit=124" out.txt   # still running after 20 s = it started fine
