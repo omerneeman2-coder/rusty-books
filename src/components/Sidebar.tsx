@@ -53,26 +53,6 @@ export function Sidebar() {
       {item({ type: "collections", kind: "collection" }, "folder", "Collections", cols.length)}
       {item({ type: "authors" }, "user", "Authors", authorCount)}
 
-      {series.length + cols.length > 0 && (
-        <>
-          <div className="nav-label">Shelves</div>
-          {[...series, ...cols].slice(0, 30).map((c) => (
-            <button
-              key={c.id}
-              className={`nav-item ${v.type === "collection" && v.id === c.id ? "active" : ""}`}
-              onClick={() => s.setView({ type: "collection", id: c.id })}
-              title={c.name}
-            >
-              <Icon name={c.kind === "series" ? "layers" : "folder"} size={15} />
-              <span className="name" dir="auto">
-                {c.name}
-              </span>
-              <span className="count">{c.entries.length}</span>
-            </button>
-          ))}
-        </>
-      )}
-
       <div className="sidebar-footer">
         <button className="nav-item" onClick={() => s.setDialog({ type: "settings" })}>
           <Icon name="settings" size={17} />
