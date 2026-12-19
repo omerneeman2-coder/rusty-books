@@ -80,15 +80,20 @@ Your library is stored in `%APPDATA%\com.rustybooks.app` (`library.db` and `cove
 
 ### Linux
 
-The [latest release](https://github.com/omerneeman2-coder/rusty-books/releases/latest) has three Linux packages for 64-bit PCs. Pick one:
+The [latest release](https://github.com/omerneeman2-coder/rusty-books/releases/latest) has three Linux packages for 64-bit PCs. Download the one for your system, open a terminal in the folder you saved it to (usually `cd ~/Downloads`), and run the command:
 
-| Package | For | How to install |
+| Package | For | Command |
 |---|---|---|
-| `.deb` | Ubuntu, Debian, Linux Mint, Pop!_OS | `sudo apt install ./Rusty.Books_1.2.0_amd64.deb` |
-| `.rpm` | Fedora, openSUSE, RHEL | `sudo dnf install ./Rusty.Books-1.2.0-1.x86_64.rpm` |
-| `.AppImage` | Any distribution, no install | `chmod +x Rusty.Books_1.2.0_amd64.AppImage` and run it |
+| `.deb` | Ubuntu 22.04+, Debian 12+, Linux Mint 21+, Pop!_OS | `sudo apt install ./Rusty.Books_1.2.0_amd64.deb` |
+| `.rpm` | Fedora | `sudo dnf install ./Rusty.Books-1.2.0-1.x86_64.rpm` |
+| `.rpm` | openSUSE | `sudo zypper install --allow-unsigned-rpm ./Rusty.Books-1.2.0-1.x86_64.rpm` |
+| `.AppImage` | Any distribution, no install | `chmod +x Rusty.Books_1.2.0_amd64.AppImage && ./Rusty.Books_1.2.0_amd64.AppImage` |
 
-The `.deb` and `.rpm` packages pull in WebKitGTK automatically. Your library is stored in `~/.local/share/com.rustybooks.app`.
+Keep the `./` in front of the file name: it tells the package manager to use the downloaded file. The package manager installs everything else the app needs (WebKitGTK). After installing, Rusty Books is in your applications menu.
+
+These commands are tested on Ubuntu 22.04 and 24.04, Debian 12, Fedora and openSUSE Tumbleweed by the [install test](.github/workflows/linux-install-test.yml).
+
+Your library is stored in `~/.local/share/com.rustybooks.app`.
 
 ## Build from source
 

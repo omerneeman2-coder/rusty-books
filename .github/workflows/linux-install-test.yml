@@ -82,15 +82,8 @@ jobs:
           sudo apt-get install -y -qq xvfb libegl1 libgl1 libgles2 >/dev/null
           sudo apt-get remove -y -qq libfuse2 libfuse2t64 >/dev/null 2>&1 || true
           dpkg -l | grep -i fuse || true
-      - name: Run without FUSE 2
+      - name: Run it (no FUSE 2 needed)
         run: |
-          export DISPLAY=:99; Xvfb :99 & sleep 2
-          ( timeout 20 "./$F" > out.txt 2>&1; echo "exit=$?" >> out.txt ) || true
-          cat out.txt
-          grep -q "exit=124" out.txt && echo "STARTED WITHOUT FUSE 2" || echo "DID NOT START WITHOUT FUSE 2"
-      - name: Install FUSE as the README says, then run
-        run: |
-          if [ "${{ matrix.os }}" = "ubuntu-24.04" ]; then sudo apt-get install -y -qq libfuse2t64; else sudo apt-get install -y -qq libfuse2; fi
           export DISPLAY=:99; Xvfb :99 & sleep 2
           ( timeout 20 "./$F" > out.txt 2>&1; echo "exit=$?" >> out.txt ) || true
           cat out.txt
