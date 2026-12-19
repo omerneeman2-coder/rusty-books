@@ -1,0 +1,70 @@
+name: Linux preview screenshots
+
+# Runs the app on Linux inside a virtual screen and takes screenshots, to see how it looks there.
+# Start it by hand from the Actions tab. The screenshots are saved as a downloadable artifact.
+on:
+  workflow_dispatch:
+
+jobs:
+  preview:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: System libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf \
+            xvfb openbox imagemagick sqlite3 dbus-x11 fonts-dejavu
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - run: npm ci
+
+      # A debug build has the test hooks that import the sample books into a separate data folder.
+      - name: Build app (debug)
+        run: npx tauri build --debug --no-bundle
+
+      - name: Take screenshots
+        env:
+          WEBKIT_DISABLE_DMABUF_RENDERER: "1"
+          WEBKIT_DISABLE_COMPOSITING_MODE: "1"
+        run: |
+          set -x
+          mkdir -p shots data
+          export DISPLAY=:99
+          Xvfb :99 -screen 0 1440x920x24 &
+          sleep 2
+          openbox &
+          sleep 1
+          APP=src-tauri/target/debug/rusty-books
+
+          # First run: import the samples. The app starts in the dark theme.
+          RB_DEV_DATA_DIR=$PWD/data RB_DEV_IMPORT=$PWD/samples dbus-launch $APP > app1.log 2>&1 &
+          sleep 30
+          import -window root shots/linux-dark.png
+          pkill -f target/debug/rusty-books || true
+          sleep 2
+
+          # Second run: same library in the light theme.
+          sqlite3 data/library.db "INSERT OR REPLACE INTO settings(key, value) VALUES('theme', 'light');"
+          RB_DEV_DATA_DIR=$PWD/data dbus-launch $APP > app2.log 2>&1 &
+          sleep 15
+          import -window root shots/linux-light.png
+          pkill -f target/debug/rusty-books || true
+          cp app1.log app2.log shots/
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: linux-screenshots
+          path: shots/
