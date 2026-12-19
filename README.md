@@ -57,13 +57,18 @@ A fast, lightweight, offline e-book library and reader for Windows, macOS and Li
 
 ## Screenshots
 
-| Series | PDF reader with thumbnails |
+Two app themes: **Light** (cream with forest green) and **Dark**. Pick one in Settings → Appearance.
+
+| Light | Dark |
 |---|---|
-| ![Series](docs/screenshots/series.png) | ![PDF reader](docs/screenshots/pdf-reader.png) |
-| **EPUB reader** | **Detailed list** |
-| ![EPUB reader](docs/screenshots/epub-reader.png) | ![Detailed list](docs/screenshots/list.png) |
-| **On Linux (Ubuntu)** | |
-| ![Rusty Books on Linux](docs/screenshots/linux.png) | |
+| ![Library, light theme](docs/screenshots/library.png) | ![Library, dark theme](docs/screenshots/library-dark.png) |
+| ![Series, light theme](docs/screenshots/series.png) | ![Series, dark theme](docs/screenshots/series-dark.png) |
+
+| PDF reader with thumbnails | EPUB reader |
+|---|---|
+| ![PDF reader](docs/screenshots/pdf-reader.png) | ![EPUB reader](docs/screenshots/epub-reader.png) |
+| **Detailed list** | **On Linux (Ubuntu)** |
+| ![Detailed list](docs/screenshots/list.png) | ![Rusty Books on Linux](docs/screenshots/linux.png) |
 
 ## Install
 
