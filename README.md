@@ -82,8 +82,8 @@ The [latest release](https://github.com/omerneeman2-coder/rusty-books/releases/l
 
 | Package | For | How to install |
 |---|---|---|
-| `.deb` | Ubuntu, Debian, Linux Mint, Pop!_OS | `sudo apt install ./rusty-books_1.2.0_amd64.deb` |
-| `.rpm` | Fedora, openSUSE, RHEL | `sudo dnf install ./rusty-books-1.2.0-1.x86_64.rpm` |
+| `.deb` | Ubuntu, Debian, Linux Mint, Pop!_OS | `sudo apt install ./Rusty.Books_1.2.0_amd64.deb` |
+| `.rpm` | Fedora, openSUSE, RHEL | `sudo dnf install ./Rusty.Books-1.2.0-1.x86_64.rpm` |
 | `.AppImage` | Any distribution, no install | `chmod +x Rusty.Books_1.2.0_amd64.AppImage` and run it |
 
 The `.deb` and `.rpm` packages pull in WebKitGTK automatically. Your library is stored in `~/.local/share/com.rustybooks.app`.
