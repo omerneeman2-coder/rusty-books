@@ -6,9 +6,9 @@
 
 **Your books. Your library. Your computer.**
 
-A fast, lightweight, offline e-book library and reader for Windows and Linux, built in Rust.
+A fast, lightweight, offline e-book library and reader for Windows, macOS and Linux, built in Rust.
 
-[**⬇ Download for Windows or Linux**](https://github.com/omerneeman2-coder/rusty-books/releases/latest) · [Features](#features) · [Screenshots](#screenshots) · [Build from source](#build-from-source)
+[**⬇ Download for Windows, macOS or Linux**](https://github.com/omerneeman2-coder/rusty-books/releases/latest) · [Features](#features) · [Screenshots](#screenshots) · [Build from source](#build-from-source)
 
 ![Library](docs/screenshots/library.png)
 
@@ -28,7 +28,7 @@ A fast, lightweight, offline e-book library and reader for Windows and Linux, bu
 - Grid, compact list and detailed list layouts
 - Search by title, author or description; sort by title, author, date added or progress; filter by format, author, collection or status
 - Sections for All Books, Recently Added, Currently Reading, Finished, Favorites, Series, Collections and Authors
-- Right-click menu: open, add to series or collection, edit metadata, mark as finished, favorite, show in Explorer, remove
+- Right-click menu: open, add to series or collection, edit metadata, mark as finished, favorite, show in Explorer / Finder, remove
 - Multi-select with Ctrl/Shift-click
 - Dark and light app themes. The light theme is cream with big, thin headlines and forest green accents
 
@@ -69,7 +69,7 @@ A fast, lightweight, offline e-book library and reader for Windows and Linux, bu
 
 ### Windows
 
-1. Download `Rusty.Books_1.2.0_x64-setup.exe` from the [latest release](https://github.com/omerneeman2-coder/rusty-books/releases/latest).
+1. Download `Rusty.Books_1.3.0_x64-setup.exe` from the [latest release](https://github.com/omerneeman2-coder/rusty-books/releases/latest).
 2. Run it. It installs for your user only, with no admin rights needed, and adds a Start menu entry. The last page has a desktop-shortcut checkbox.
 
 **Requirements:** Windows 10 or 11 (64-bit). The app uses Microsoft Edge WebView2, which Windows 10 and 11 normally already have. If it's missing, the installer downloads it once.
@@ -78,16 +78,30 @@ A fast, lightweight, offline e-book library and reader for Windows and Linux, bu
 
 Your library is stored in `%APPDATA%\com.rustybooks.app` (`library.db` and `covers\`, plus a `Library\` folder if you turn on copy mode).
 
+### macOS
+
+1. Download `Rusty.Books_1.3.0_macOS_universal.dmg` from the [latest release](https://github.com/omerneeman2-coder/rusty-books/releases/latest). It runs on Apple Silicon (M1–M4) and Intel Macs with macOS 11 Big Sur or newer.
+2. Open it and drag **Rusty Books** into **Applications**.
+3. **One-time step:** Rusty Books isn't signed with a paid Apple developer certificate, so macOS blocks it with a message like *"Rusty Books can't be opened"* or *"is damaged"*. The app is fine. To unblock it, open **Terminal** and run:
+
+   ```bash
+   xattr -cr "/Applications/Rusty Books.app"
+   ```
+
+   This only removes the "downloaded from the internet" flag from the app. Then open Rusty Books normally. If you copy the app to the Mac in another way (AirDrop, a chat app, a USB drive), run the command again after copying.
+
+On a Mac, shortcuts use ⌘ (⌘F search, ⌘O import, ⌘B bookmark, ⌃⌘F full screen). Your library is stored in `~/Library/Application Support/com.rustybooks.app`.
+
 ### Linux
 
 The [latest release](https://github.com/omerneeman2-coder/rusty-books/releases/latest) has three Linux packages for 64-bit PCs. Download the one for your system, open a terminal in the folder you saved it to (usually `cd ~/Downloads`), and run the command:
 
 | Package | For | Command |
 |---|---|---|
-| `.deb` | Ubuntu 22.04+, Debian 12+, Linux Mint 21+, Pop!_OS | `sudo apt install ./Rusty.Books_1.2.0_amd64.deb` |
-| `.rpm` | Fedora | `sudo dnf install ./Rusty.Books-1.2.0-1.x86_64.rpm` |
-| `.rpm` | openSUSE | `sudo zypper install --allow-unsigned-rpm ./Rusty.Books-1.2.0-1.x86_64.rpm` |
-| `.AppImage` | Any distribution, no install | `chmod +x Rusty.Books_1.2.0_amd64.AppImage && ./Rusty.Books_1.2.0_amd64.AppImage` |
+| `.deb` | Ubuntu 22.04+, Debian 12+, Linux Mint 21+, Pop!_OS | `sudo apt install ./Rusty.Books_1.3.0_amd64.deb` |
+| `.rpm` | Fedora | `sudo dnf install ./Rusty.Books-1.3.0-1.x86_64.rpm` |
+| `.rpm` | openSUSE | `sudo zypper install --allow-unsigned-rpm ./Rusty.Books-1.3.0-1.x86_64.rpm` |
+| `.AppImage` | Any distribution, no install | `chmod +x Rusty.Books_1.3.0_amd64.AppImage && ./Rusty.Books_1.3.0_amd64.AppImage` |
 
 Keep the `./` in front of the file name: it tells the package manager to use the downloaded file. The package manager installs everything else the app needs (WebKitGTK). After installing, Rusty Books is in your applications menu.
 
@@ -134,7 +148,14 @@ npm install
 npm run tauri build -- --bundles appimage,deb,rpm
 ```
 
-The Linux packages for each release are built automatically by [GitHub Actions](.github/workflows/linux.yml).
+**On macOS** you need Rust, Node.js 20 or newer, and the Xcode command line tools (`xcode-select --install`):
+
+```bash
+npm install
+npm run tauri build -- --bundles app,dmg
+```
+
+The Linux and macOS packages for each release are built automatically by GitHub Actions ([linux.yml](.github/workflows/linux.yml), [macos.yml](.github/workflows/macos.yml)).
 
 ## How it works
 
