@@ -62,6 +62,8 @@ A fast, lightweight, offline e-book library and reader for Windows and Linux, bu
 | ![Series](docs/screenshots/series.png) | ![PDF reader](docs/screenshots/pdf-reader.png) |
 | **EPUB reader** | **Detailed list** |
 | ![EPUB reader](docs/screenshots/epub-reader.png) | ![Detailed list](docs/screenshots/list.png) |
+| **On Linux (Ubuntu)** | |
+| ![Rusty Books on Linux](docs/screenshots/linux.png) | |
 
 ## Install
 
