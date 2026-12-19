@@ -65,7 +65,7 @@ A fast, lightweight, offline e-book library and reader for Windows, built in Rus
 
 ## Install
 
-1. Download `Rusty.Books_1.1.1_x64-setup.exe` from the [latest release](https://github.com/omerneeman2-coder/rusty-books/releases/latest).
+1. Download `Rusty.Books_1.1.2_x64-setup.exe` from the [latest release](https://github.com/omerneeman2-coder/rusty-books/releases/latest).
 2. Run it. It installs for your user only, with no admin rights needed, and adds a Start menu entry. The last page has a desktop-shortcut checkbox.
 
 **Requirements:** Windows 10 or 11 (64-bit). The app uses Microsoft Edge WebView2, which Windows 10 and 11 normally already have. If it's missing, the installer downloads it once.

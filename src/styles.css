@@ -69,8 +69,10 @@
 }
 
 /* Editorial look for the linen theme: big light headlines, pill buttons, soft round cards */
+/* Soft sage sidebar with forest green text */
 [data-theme="linen"] .sidebar {
   border-right: 0;
+  background: #e8e7dc;
 }
 [data-theme="linen"] .page-title {
   color: var(--forest);
@@ -101,7 +103,7 @@
   opacity: 0.55;
 }
 [data-theme="linen"] .nav-item.active {
-  background: rgba(38, 61, 54, 0.08);
+  background: rgba(38, 61, 54, 0.1);
   color: var(--forest);
   font-weight: 600;
 }
@@ -116,6 +118,19 @@
 }
 [data-theme="linen"] .brand {
   color: var(--forest);
+}
+[data-theme="linen"] .main .section-title {
+  color: var(--forest);
+}
+[data-theme="linen"] .badge {
+  background: rgba(38, 61, 54, 0.12);
+  color: var(--forest);
+}
+[data-theme="linen"] .search svg {
+  color: var(--forest);
+}
+[data-theme="linen"] ::-webkit-scrollbar-thumb {
+  background-color: rgba(38, 61, 54, 0.35);
 }
 [data-theme="linen"] .segmented button.on {
   background: var(--forest);
