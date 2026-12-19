@@ -314,7 +314,7 @@ function DeleteCollectionDialog({ id, onClose }: { id: number; onClose: () => vo
 function SettingsDialog({ onClose }: { onClose: () => void }) {
   const s = useStore();
   const mode = s.settings.storageMode || "reference";
-  const theme = s.settings.theme || "dark";
+  const theme = s.settings.theme === "linen" ? "light" : s.settings.theme || "dark";
   const chooseDir = async () => {
     const d = await open({ directory: true, multiple: false, title: "Choose the Rusty Books library folder" });
     if (d) s.setSetting("libraryDir", String(d));
@@ -328,9 +328,6 @@ function SettingsDialog({ onClose }: { onClose: () => void }) {
         </button>
         <button className={theme === "light" ? "on" : ""} onClick={() => s.setSetting("theme", "light")} style={{ padding: "0 14px" }}>
           <Icon name="sun" size={14} /> &nbsp;Light
-        </button>
-        <button className={theme === "linen" ? "on" : ""} onClick={() => s.setSetting("theme", "linen")} style={{ padding: "0 14px" }}>
-          <span style={{ width: 12, height: 12, borderRadius: 3, background: "#f4eee7", border: "1px solid rgba(0,0,0,.35)", display: "inline-block" }} /> &nbsp;Linen
         </button>
       </div>
 

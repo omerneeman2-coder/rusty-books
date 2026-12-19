@@ -14,7 +14,8 @@ const Reader = lazy(() => import("./reader/Reader").then((m) => ({ default: m.Re
 function Shell() {
   const s = useStore();
   const mainRef = useRef<HTMLDivElement>(null);
-  const theme = s.settings.theme || "dark";
+  // "linen" was the old name of the light theme
+  const theme = s.settings.theme === "linen" ? "light" : s.settings.theme || "dark";
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;

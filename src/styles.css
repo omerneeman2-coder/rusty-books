@@ -24,27 +24,6 @@
 }
 
 [data-theme="light"] {
-  --bg: #f7f6f3;
-  --bg-elev: #ffffff;
-  --bg-elev-2: #f1efea;
-  --bg-hover: rgba(0, 0, 0, 0.045);
-  --bg-active: rgba(0, 0, 0, 0.075);
-  --sidebar: #efede8;
-  --border: rgba(0, 0, 0, 0.08);
-  --border-strong: rgba(0, 0, 0, 0.15);
-  --text: #1d1d20;
-  --text-2: #5e5e66;
-  --text-3: #8f8f97;
-  --accent: #c4592c;
-  --accent-2: #d86b3b;
-  --accent-soft: rgba(196, 89, 44, 0.1);
-  --shadow: 0 18px 50px rgba(30, 20, 10, 0.16), 0 2px 8px rgba(30, 20, 10, 0.08);
-  --cover-shadow: 0 8px 20px rgba(30, 20, 10, 0.2), 0 1px 3px rgba(30, 20, 10, 0.2);
-  --scrim: rgba(30, 28, 25, 0.35);
-  color-scheme: light;
-}
-
-[data-theme="linen"] {
   --bg: #f4eee7;
   --bg-elev: #fbf8f4;
   --bg-elev-2: #ece4da;
@@ -68,94 +47,94 @@
   color-scheme: light;
 }
 
-/* Editorial look for the linen theme: big light headlines, pill buttons, soft round cards */
+/* Editorial look for the light theme: big light headlines, pill buttons, soft round cards */
 /* Soft sage sidebar with forest green text */
-[data-theme="linen"] .sidebar {
+[data-theme="light"] .sidebar {
   border-right: 0;
   background: #e8e7dc;
 }
-[data-theme="linen"] .page-title {
+[data-theme="light"] .page-title {
   color: var(--forest);
   font-size: 46px;
   font-weight: 400;
   letter-spacing: -0.055em;
   line-height: 1.02;
 }
-[data-theme="linen"] .page-subtitle {
+[data-theme="light"] .page-subtitle {
   margin-top: 8px;
 }
-[data-theme="linen"] .brand {
+[data-theme="light"] .brand {
   font-weight: 600;
   letter-spacing: -0.03em;
 }
-[data-theme="linen"] .section-title {
+[data-theme="light"] .section-title {
   font-size: 21px;
   font-weight: 450;
   letter-spacing: -0.035em;
 }
-[data-theme="linen"] .nav-label {
+[data-theme="light"] .nav-label {
   text-transform: none;
   letter-spacing: 0;
   font-weight: 500;
   font-size: 12px;
 }
-[data-theme="linen"] .nav-item svg {
+[data-theme="light"] .nav-item svg {
   opacity: 0.55;
 }
-[data-theme="linen"] .nav-item.active {
+[data-theme="light"] .nav-item.active {
   background: rgba(38, 61, 54, 0.1);
   color: var(--forest);
   font-weight: 600;
 }
-[data-theme="linen"] .nav-item.active svg {
+[data-theme="light"] .nav-item.active svg {
   color: var(--forest);
   opacity: 1;
 }
-[data-theme="linen"] .nav-item.active .name::before {
+[data-theme="light"] .nav-item.active .name::before {
   content: "/ ";
   color: var(--forest);
   opacity: 0.6;
 }
-[data-theme="linen"] .brand {
+[data-theme="light"] .brand {
   color: var(--forest);
 }
-[data-theme="linen"] .main .section-title {
+[data-theme="light"] .main .section-title {
   color: var(--forest);
 }
-[data-theme="linen"] .badge {
+[data-theme="light"] .badge {
   background: rgba(38, 61, 54, 0.12);
   color: var(--forest);
 }
-[data-theme="linen"] .search svg {
+[data-theme="light"] .search svg {
   color: var(--forest);
 }
-[data-theme="linen"] ::-webkit-scrollbar-thumb {
+[data-theme="light"] ::-webkit-scrollbar-thumb {
   background-color: rgba(38, 61, 54, 0.35);
 }
-[data-theme="linen"] .segmented button.on {
+[data-theme="light"] .segmented button.on {
   background: var(--forest);
   color: #f4eee7;
 }
-[data-theme="linen"] .btn,
-[data-theme="linen"] .input,
-[data-theme="linen"] .select,
-[data-theme="linen"] .segmented,
-[data-theme="linen"] .segmented button {
+[data-theme="light"] .btn,
+[data-theme="light"] .input,
+[data-theme="light"] .select,
+[data-theme="light"] .segmented,
+[data-theme="light"] .segmented button {
   border-radius: 999px;
 }
-[data-theme="linen"] .btn {
+[data-theme="light"] .btn {
   padding: 0 16px;
 }
-[data-theme="linen"] .btn.primary {
+[data-theme="light"] .btn.primary {
   padding: 0 20px;
 }
-[data-theme="linen"] .cover {
+[data-theme="light"] .cover {
   border-radius: 10px;
 }
-[data-theme="linen"] .dialog,
-[data-theme="linen"] .toast,
-[data-theme="linen"] .popover,
-[data-theme="linen"] .menu {
+[data-theme="light"] .dialog,
+[data-theme="light"] .toast,
+[data-theme="light"] .popover,
+[data-theme="light"] .menu {
   border-radius: 20px;
 }
 
@@ -414,6 +393,11 @@ button {
   color: var(--text-2);
   display: grid;
   place-items: center;
+}
+.dialog .segmented button {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
 }
 .segmented button.on {
   background: var(--bg-active);
