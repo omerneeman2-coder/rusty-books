@@ -7,6 +7,7 @@ import { BookCard, BookView } from "./BookViews";
 import { Icon } from "./Icon";
 import { useBookActions } from "./useBookActions";
 import type { MenuItem } from "./ContextMenu";
+import { MOD } from "../platform";
 
 const collator = new Intl.Collator(undefined, { sensitivity: "base", numeric: true });
 
@@ -154,7 +155,7 @@ export function BookBrowser({
           <input
             ref={searchRef}
             className="input"
-            placeholder="Search title, author, description…  (Ctrl+F)"
+            placeholder={`Search title, author, description…  (${MOD}F)`}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => e.key === "Escape" && setQuery("")}

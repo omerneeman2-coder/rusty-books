@@ -11,6 +11,7 @@ import { api, errorMessage, RBOOK } from "../api";
 import { Icon } from "../components/Icon";
 import { useStore } from "../store";
 import type { Book, ChapterContent, ReaderDoc, TocEntry } from "../types";
+import { isMac, MOD } from "../platform";
 import {
   BookmarkList,
   FinishButton,
@@ -239,7 +240,7 @@ export function ReflowReader({ book, doc, onClose }: { book: Book; doc: ReaderDo
       }
     } else if (e.key === "Home" && e.ctrlKey) {
       goChapter(0);
-    } else if (e.key === "F11") {
+    } else if (e.key === "F11" || (e.metaKey && e.ctrlKey && e.key.toLowerCase() === "f")) {
       e.preventDefault();
       fs.toggle();
     } else if (e.key === "Escape") {
@@ -356,13 +357,13 @@ export function ReflowReader({ book, doc, onClose }: { book: Book; doc: ReaderDo
           {book.title}
           <small dir="auto">{book.author}</small>
         </div>
-        <button className="icon-btn" title="Add bookmark (Ctrl+B)" onClick={addBookmark}>
+        <button className="icon-btn" title={`Add bookmark (${MOD}B)`} onClick={addBookmark}>
           <Icon name="plus" size={17} />
         </button>
         <button className={`icon-btn ${showPrefs ? "active" : ""}`} title="Appearance" onClick={() => setShowPrefs((v) => !v)}>
           <Icon name="type" size={18} />
         </button>
-        <button className="icon-btn" title="Full screen (F11)" onClick={fs.toggle}>
+        <button className="icon-btn" title={isMac ? "Full screen (⌃⌘F)" : "Full screen (F11)"} onClick={fs.toggle}>
           <Icon name={fs.fs ? "minimize" : "maximize"} size={17} />
         </button>
       </div>

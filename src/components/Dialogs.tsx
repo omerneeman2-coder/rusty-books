@@ -7,6 +7,7 @@ import { BookCover } from "./BookCover";
 import { formatSize } from "./BookViews";
 import { Icon } from "./Icon";
 import { Modal } from "./Modal";
+import { isMac, MOD } from "../platform";
 
 export function Dialogs() {
   const s = useStore();
@@ -362,8 +363,8 @@ function SettingsDialog({ onClose }: { onClose: () => void }) {
       </p>
       <h4 style={{ margin: "20px 0 8px" }}>Keyboard</h4>
       <p style={{ margin: 0, lineHeight: 1.8 }}>
-        <b>Ctrl+F</b> search · <b>Ctrl+O</b> import books · <b>Ctrl+Click</b> select several books · In the reader: <b>← →</b> page,{" "}
-        <b>Ctrl+B</b> bookmark, <b>F11</b> full screen, <b>Esc</b> back to library
+        <b>{MOD}F</b> search · <b>{MOD}O</b> import books · <b>{isMac ? "⌘-Click" : "Ctrl+Click"}</b> select several books · In the reader: <b>← →</b> page,{" "}
+        <b>{MOD}B</b> bookmark, <b>{isMac ? "⌃⌘F" : "F11"}</b> full screen, <b>Esc</b> back to library
       </p>
     </Modal>
   );

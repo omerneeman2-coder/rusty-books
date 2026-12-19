@@ -4,6 +4,7 @@ import { useStore } from "../store";
 import type { Book } from "../types";
 import { ContextMenu, type MenuItem, type MenuState } from "./ContextMenu";
 import { Icon } from "./Icon";
+import { FILE_MANAGER } from "../platform";
 
 interface MenuCtx {
   openMenu: (m: MenuState) => void;
@@ -93,7 +94,7 @@ export function useBookActions(visible: Book[], extra?: (targets: number[]) => M
           icon: <Icon name="star" size={15} />,
           onClick: () => s.run(() => api.setFavorite(targets, !allFav)),
         },
-        ...(!multi ? [{ label: navigator.userAgent.includes("Windows") ? "Show in Explorer" : "Show in folder", icon: <Icon name="external" size={15} />, onClick: () => s.run(() => api.revealBook(b.id)) }] : []),
+        ...(!multi ? [{ label: `Show in ${FILE_MANAGER}`, icon: <Icon name="external" size={15} />, onClick: () => s.run(() => api.revealBook(b.id)) }] : []),
         ...(extra ? extra(targets) : []),
         { separator: true },
         { label: "Remove from Library…", danger: true, icon: <Icon name="trash" size={15} />, onClick: () => s.setDialog({ type: "remove", bookIds: targets }) },

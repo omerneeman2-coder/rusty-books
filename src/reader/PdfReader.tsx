@@ -5,6 +5,7 @@ import { Icon } from "../components/Icon";
 import type { Book } from "../types";
 import { loadPdf, pdfjs, type PDFDoc } from "./pdf";
 import { BookmarkList, FinishButton, ReaderError, useBookmarks, useFullscreen } from "./shared";
+import { isMac, MOD } from "../platform";
 
 type ScaleMode = "fitWidth" | "fitPage" | "custom";
 interface Size {
@@ -279,19 +280,19 @@ export function PdfReader({ book, onClose }: { book: Book; onClose: () => void }
       else onClose();
       return;
     }
-    if (e.key === "F11") {
+    if (e.key === "F11" || (e.metaKey && e.ctrlKey && e.key.toLowerCase() === "f")) {
       e.preventDefault();
       fs.toggle();
       return;
     }
     if (typing) return;
-    if ((e.ctrlKey && (e.key === "=" || e.key === "+")) || e.key === "+") {
+    if (((e.ctrlKey || e.metaKey) && (e.key === "=" || e.key === "+")) || e.key === "+") {
       e.preventDefault();
       zoom(1.15);
-    } else if ((e.ctrlKey && e.key === "-") || e.key === "-") {
+    } else if (((e.ctrlKey || e.metaKey) && e.key === "-") || e.key === "-") {
       e.preventDefault();
       zoom(1 / 1.15);
-    } else if (e.ctrlKey && e.key === "0") {
+    } else if ((e.ctrlKey || e.metaKey) && e.key === "0") {
       setFit("fitWidth");
     } else if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown" || (e.key === " " && !e.shiftKey)) {
       e.preventDefault();
@@ -359,7 +360,7 @@ export function PdfReader({ book, onClose }: { book: Book; onClose: () => void }
         <button className={`icon-btn ${side === "toc" ? "active" : ""}`} title="Outline" onClick={() => setSide(side === "toc" ? null : "toc")}>
           <Icon name="toc" size={18} />
         </button>
-        <button className={`icon-btn ${side === "search" ? "active" : ""}`} title="Search (Ctrl+F)" onClick={() => { setSide(side === "search" ? null : "search"); setTimeout(() => searchInput.current?.focus(), 0); }}>
+        <button className={`icon-btn ${side === "search" ? "active" : ""}`} title={`Search (${MOD}F)`} onClick={() => { setSide(side === "search" ? null : "search"); setTimeout(() => searchInput.current?.focus(), 0); }}>
           <Icon name="search" size={17} />
         </button>
         <button className={`icon-btn ${side === "bookmarks" ? "active" : ""}`} title="Bookmarks" onClick={() => setSide(side === "bookmarks" ? null : "bookmarks")}>
@@ -382,10 +383,10 @@ export function PdfReader({ book, onClose }: { book: Book; onClose: () => void }
         <button className={`icon-btn ${mode === "fitPage" ? "active" : ""}`} title="Fit page" onClick={() => setFit("fitPage")}>
           <Icon name="fitPage" size={17} />
         </button>
-        <button className="icon-btn" title="Add bookmark (Ctrl+B)" onClick={addBookmark}>
+        <button className="icon-btn" title={`Add bookmark (${MOD}B)`} onClick={addBookmark}>
           <Icon name="plus" size={17} />
         </button>
-        <button className="icon-btn" title="Full screen (F11)" onClick={fs.toggle}>
+        <button className="icon-btn" title={isMac ? "Full screen (⌃⌘F)" : "Full screen (F11)"} onClick={fs.toggle}>
           <Icon name={fs.fs ? "minimize" : "maximize"} size={17} />
         </button>
       </div>

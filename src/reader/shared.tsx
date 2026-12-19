@@ -4,6 +4,7 @@ import { api, errorMessage } from "../api";
 import { Icon } from "../components/Icon";
 import { useStore } from "../store";
 import type { Book, Bookmark } from "../types";
+import { MOD } from "../platform";
 
 export interface ReaderPrefs {
   theme: "light" | "sepia" | "dark" | "black";
@@ -133,7 +134,7 @@ export function BookmarkList({
       <div className="side-empty">
         No bookmarks yet.
         <br />
-        Press <b>Ctrl+B</b> or the bookmark button to add one.
+        Press <b>{MOD}B</b> or the bookmark button to add one.
       </div>
     );
   return (
