@@ -6,9 +6,9 @@
 
 **Your books. Your library. Your computer.**
 
-A fast, lightweight, offline e-book library and reader for Windows, built in Rust.
+A fast, lightweight, offline e-book library and reader for Windows and Linux, built in Rust.
 
-[**⬇ Download for Windows**](https://github.com/omerneeman2-coder/rusty-books/releases/latest) · [Features](#features) · [Screenshots](#screenshots) · [Build from source](#build-from-source)
+[**⬇ Download for Windows or Linux**](https://github.com/omerneeman2-coder/rusty-books/releases/latest) · [Features](#features) · [Screenshots](#screenshots) · [Build from source](#build-from-source)
 
 ![Library](docs/screenshots/library.png)
 
@@ -65,7 +65,9 @@ A fast, lightweight, offline e-book library and reader for Windows, built in Rus
 
 ## Install
 
-1. Download `Rusty.Books_1.1.4_x64-setup.exe` from the [latest release](https://github.com/omerneeman2-coder/rusty-books/releases/latest).
+### Windows
+
+1. Download `Rusty.Books_1.2.0_x64-setup.exe` from the [latest release](https://github.com/omerneeman2-coder/rusty-books/releases/latest).
 2. Run it. It installs for your user only, with no admin rights needed, and adds a Start menu entry. The last page has a desktop-shortcut checkbox.
 
 **Requirements:** Windows 10 or 11 (64-bit). The app uses Microsoft Edge WebView2, which Windows 10 and 11 normally already have. If it's missing, the installer downloads it once.
@@ -74,9 +76,21 @@ A fast, lightweight, offline e-book library and reader for Windows, built in Rus
 
 Your library is stored in `%APPDATA%\com.rustybooks.app` (`library.db` and `covers\`, plus a `Library\` folder if you turn on copy mode).
 
+### Linux
+
+The [latest release](https://github.com/omerneeman2-coder/rusty-books/releases/latest) has three Linux packages for 64-bit PCs. Pick one:
+
+| Package | For | How to install |
+|---|---|---|
+| `.deb` | Ubuntu, Debian, Linux Mint, Pop!_OS | `sudo apt install ./rusty-books_1.2.0_amd64.deb` |
+| `.rpm` | Fedora, openSUSE, RHEL | `sudo dnf install ./rusty-books-1.2.0-1.x86_64.rpm` |
+| `.AppImage` | Any distribution, no install | `chmod +x Rusty.Books_1.2.0_amd64.AppImage` and run it |
+
+The `.deb` and `.rpm` packages pull in WebKitGTK automatically. Your library is stored in `~/.local/share/com.rustybooks.app`.
+
 ## Build from source
 
-**You need:**
+**On Windows you need:**
 - [Rust](https://rustup.rs) with the MSVC toolchain
 - [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with the "Desktop development with C++" workload
 - [Node.js](https://nodejs.org) 20 or newer
@@ -104,6 +118,16 @@ cargo run --example make_samples -- ../samples
 ```
 
 > If the MSVC linker fails with `LNK1104` because the project sits in a very long folder path, set a short build folder first, for example: `$env:CARGO_TARGET_DIR = "C:\rbt"`.
+
+**On Linux** you need Rust, Node.js 20 or newer, and the WebKitGTK development packages. On Ubuntu or Debian:
+
+```bash
+sudo apt install libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+npm install
+npm run tauri build -- --bundles appimage,deb,rpm
+```
+
+The Linux packages for each release are built automatically by [GitHub Actions](.github/workflows/linux.yml).
 
 ## How it works
 

@@ -188,9 +188,15 @@ pub async fn reveal_book(state: State<'_, AppState>, id: i64) -> AppResult<()> {
     {
         std::process::Command::new("explorer").arg(format!("/select,{}", p.display())).spawn()?;
     }
-    #[cfg(not(windows))]
+    #[cfg(target_os = "macos")]
     {
-        let _ = p;
+        std::process::Command::new("open").arg("-R").arg(&p).spawn()?;
+    }
+    #[cfg(all(unix, not(target_os = "macos")))]
+    {
+        // Linux file managers have no portable "select this file" flag, so open the folder that holds it.
+        let dir = p.parent().map(|d| d.to_path_buf()).unwrap_or_else(|| p.clone());
+        std::process::Command::new("xdg-open").arg(dir).spawn()?;
     }
     Ok(())
 }

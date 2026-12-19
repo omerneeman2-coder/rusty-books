@@ -76,7 +76,7 @@ export function Toasts() {
   );
 }
 
-/** Native file drag & drop from Explorer (real paths, files and folders). */
+/** Native file drag & drop from the file manager (real paths, files and folders). */
 export function DropZone() {
   const s = useStore();
   const [over, setOver] = useState(false);
