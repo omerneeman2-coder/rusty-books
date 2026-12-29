@@ -52,6 +52,18 @@ fn book_path(state: &AppState, id: i64) -> Option<PathBuf> {
     db::get_book(&conn, id).ok().map(|b| PathBuf::from(b.file_path))
 }
 
+/// Folder that an HTML/Markdown book's relative images and stylesheets live in. In copy mode
+/// only the book file itself is copied, so look next to the original file, falling back to
+/// the copy's folder when the original is gone.
+fn book_resource_dir(state: &AppState, id: i64) -> Option<PathBuf> {
+    let conn = state.conn().ok()?;
+    let b = db::get_book(&conn, id).ok()?;
+    [b.source_path, b.file_path]
+        .iter()
+        .filter_map(|p| Path::new(p).parent().map(Path::to_path_buf))
+        .find(|d| d.is_dir())
+}
+
 pub fn handle(app: &AppHandle, req: &Request<Vec<u8>>) -> Response<Vec<u8>> {
     let state = app.state::<AppState>();
     let raw = req.uri().path().trim_start_matches('/');
@@ -86,9 +98,8 @@ pub fn handle(app: &AppHandle, req: &Request<Vec<u8>>) -> Response<Vec<u8>> {
         }
         "local" => {
             // Files next to an HTML/Markdown book (images, stylesheets). Must stay inside its folder.
-            let Some(p) = book_path(&state, id) else { return not_found() };
-            let Some(dir) = p.parent() else { return not_found() };
-            match safe_join(dir, rest) {
+            let Some(dir) = book_resource_dir(&state, id) else { return not_found() };
+            match safe_join(&dir, rest) {
                 Some(target) => match std::fs::read(&target) {
                     Ok(b) => respond(StatusCode::OK, mime_for(rest), b, false),
                     Err(_) => not_found(),

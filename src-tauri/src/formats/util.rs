@@ -189,7 +189,7 @@ fn split_by_size(html: &str, max_len: usize) -> Vec<String> {
             .rfind("</p>")
             .map(|i| start + i + 4)
             .filter(|&c| c > start + max_len / 4)
-            .unwrap_or(window_end);
+            .unwrap_or_else(|| outside_tag(html, start, window_end));
         out.push(html[start..cut].to_string());
         start = cut;
     }
@@ -197,6 +197,24 @@ fn split_by_size(html: &str, max_len: usize) -> Vec<String> {
         out.push(html[start..].to_string());
     }
     out
+}
+
+/// Move a cut at `cut` so it never lands inside a tag. A cut inside `<img src="data:…">`
+/// (MOBI images are inlined as data URIs) broke the image and showed its data as text.
+/// Prefer cutting just before the tag; if the tag itself starts the piece (a tag longer
+/// than the size limit), cut just after it instead.
+fn outside_tag(html: &str, start: usize, cut: usize) -> usize {
+    let piece = &html[start..cut];
+    match (piece.rfind('<'), piece.rfind('>')) {
+        (Some(lt), gt) if gt.map_or(true, |g| g < lt) => {
+            if lt > 0 {
+                start + lt
+            } else {
+                html[cut..].find('>').map(|i| cut + i + 1).unwrap_or(html.len())
+            }
+        }
+        _ => cut,
+    }
 }
 
 fn floor_char(s: &str, mut i: usize) -> usize {
@@ -277,6 +295,17 @@ mod tests {
     fn scripts_removed() {
         let s = strip_scripts(r#"<p onclick="x()">a</p><script>alert(1)</script>"#);
         assert_eq!(s, "<p>a</p>");
+    }
+
+    #[test]
+    fn size_split_never_cuts_inside_a_tag() {
+        let img = format!("<img src=\"data:image/jpeg;base64,{}\"/>", "A".repeat(5000));
+        let html = format!("<p>intro</p>{img}<p>after</p>{}", "<p>lorem ipsum</p>".repeat(300));
+        let parts = split_by_size(&html, 2000);
+        assert_eq!(parts.concat(), html);
+        assert!(parts.iter().any(|p| p.contains(&img)), "the image tag stays whole");
+        let plain = "<b>x</b>".repeat(1000);
+        assert_eq!(split_by_size(&plain, 500).concat(), plain);
     }
 
     #[test]

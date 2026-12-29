@@ -108,6 +108,8 @@ The [latest release](https://github.com/omerneeman2-coder/rusty-books/releases/l
 | `.rpm` | openSUSE | `sudo zypper install --allow-unsigned-rpm ./Rusty.Books-1.3.0-1.x86_64.rpm` |
 | `.AppImage` | Any distribution, no install | `chmod +x Rusty.Books_1.3.0_amd64.AppImage && ./Rusty.Books_1.3.0_amd64.AppImage` |
 
+If the AppImage says it can't find `fusermount`, run it with `--appimage-extract-and-run` at the end, or install the `fuse3` package.
+
 Keep the `./` in front of the file name: it tells the package manager to use the downloaded file. The package manager installs everything else the app needs (WebKitGTK). After installing, Rusty Books is in your applications menu.
 
 These commands are tested on Ubuntu 22.04 and 24.04, Debian 12, Fedora and openSUSE Tumbleweed by the [install test](.github/workflows/linux-install-test.yml).

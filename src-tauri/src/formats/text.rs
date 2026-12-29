@@ -106,7 +106,7 @@ pub fn md_load(path: &Path) -> AppResult<ReaderDoc> {
 // ───────────── HTML ─────────────
 
 fn tag_content<'a>(html: &'a str, tag: &str) -> Option<&'a str> {
-    let lower = html.to_lowercase();
+    let lower = html.to_ascii_lowercase();
     let s = lower.find(&format!("<{tag}"))?;
     let open_end = lower[s..].find('>')? + s + 1;
     let e = lower[open_end..].find(&format!("</{tag}"))? + open_end;

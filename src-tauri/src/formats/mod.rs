@@ -201,7 +201,8 @@ pub fn chapter_content(book_id: i64, book_path: &Path, doc: &ReaderDoc, index: u
     if doc.epub {
         let bytes = guarded(|| epub::read_resource(book_path, &info.href))?;
         let raw = util::decode_text(&bytes);
-        let (head, body, class) = split_document(&raw);
+        // Guarded too: a panic here would leave the reader waiting forever for this chapter.
+        let (head, body, class) = guarded(|| Ok(split_document(&raw)))?;
         let dir = match info.href.rfind('/') {
             Some(i) => &info.href[..i + 1],
             None => "",
@@ -220,17 +221,20 @@ pub fn chapter_content(book_id: i64, book_path: &Path, doc: &ReaderDoc, index: u
 /// Separate an (X)HTML chapter into stylesheet links/styles, body markup and body class.
 pub fn split_document(raw: &str) -> (String, String, String) {
     let cleaned = util::expand_self_closing(&util::strip_scripts(raw));
-    let lower = cleaned.to_lowercase();
+    let lower = cleaned.to_ascii_lowercase();
     let mut head = String::new();
+    // `he > hs` skips a malformed file with a stray </head> before <head>, which would panic.
     if let (Some(hs), Some(he)) = (lower.find("<head"), lower.find("</head>")) {
-        let head_src = &cleaned[hs..he];
-        let re = regex::Regex::new(r"(?is)<link\b[^>]*>|<style\b[^>]*>.*?</style>").unwrap();
-        for m in re.find_iter(head_src) {
-            let tag = m.as_str();
-            if tag.to_lowercase().starts_with("<link") && !tag.to_lowercase().contains("stylesheet") {
-                continue;
+        if he > hs {
+            let head_src = &cleaned[hs..he];
+            let re = regex::Regex::new(r"(?is)<link\b[^>]*>|<style\b[^>]*>.*?</style>").unwrap();
+            for m in re.find_iter(head_src) {
+                let tag = m.as_str();
+                if tag.to_lowercase().starts_with("<link") && !tag.to_lowercase().contains("stylesheet") {
+                    continue;
+                }
+                head.push_str(tag);
             }
-            head.push_str(tag);
         }
     }
     let (body, class) = match lower.find("<body") {
@@ -299,6 +303,15 @@ mod tests {
         let c2 = chapter_content(7, &p, &doc, 1).unwrap();
         assert!(!c2.body.contains("alert"));
         assert!(chapter_content(7, &p, &doc, 9).is_err());
+    }
+
+    #[test]
+    fn split_document_keeps_offsets_with_non_ascii_letters() {
+        // 'İ' becomes longer when lowercased with Unicode rules; that used to shift every offset.
+        let raw = "<html><head><title>İİİ İSTANBUL</title></head><body class=\"c\"><p>שלום Merhaba</p></body></html>";
+        let (_, body, class) = split_document(raw);
+        assert_eq!(body, "<p>שלום Merhaba</p>");
+        assert_eq!(class, "c");
     }
 
     #[test]

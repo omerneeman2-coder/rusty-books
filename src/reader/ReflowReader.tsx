@@ -125,6 +125,8 @@ export function ReflowReader({ book, doc, onClose }: { book: Book; doc: ReaderDo
   useEffect(() => {
     let live = true;
     setContent(null);
+    // A failed chapter must not keep showing its error once the reader moves to another one.
+    setError(null);
     api
       .getChapter(book.id, chapter)
       .then((c) => live && setContent(c))

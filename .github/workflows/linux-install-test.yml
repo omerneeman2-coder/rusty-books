@@ -77,10 +77,13 @@ jobs:
         env: { TAG: "${{ inputs.tag }}" }
       - name: Make the machine look like a fresh Ubuntu desktop
         run: |
-          # Desktops always have the Mesa graphics libraries; a fresh Ubuntu 22.04+ desktop has no FUSE 2.
+          # Desktops always have the Mesa graphics libraries. A fresh Ubuntu 22.04+ desktop has
+          # FUSE 3 (fusermount3) but no FUSE 2. Removing FUSE 2 also removes the runner's only
+          # fusermount, so put FUSE 3 back, as on a real desktop; the AppImage runtime uses it.
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb libegl1 libgl1 libgles2 >/dev/null
           sudo apt-get remove -y -qq libfuse2 libfuse2t64 >/dev/null 2>&1 || true
+          sudo apt-get install -y -qq fuse3 >/dev/null
           dpkg -l | grep -i fuse || true
       - name: Run it (no FUSE 2 needed)
         run: |
