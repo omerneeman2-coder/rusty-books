@@ -186,7 +186,11 @@ pub async fn reveal_book(state: State<'_, AppState>, id: i64) -> AppResult<()> {
     }
     #[cfg(windows)]
     {
-        std::process::Command::new("explorer").arg(format!("/select,{}", p.display())).spawn()?;
+        // Explorer parses its own command line: with `.arg()` Rust wraps the whole
+        // `/select,<path>` in quotes when the path has a space, and Explorer then opens
+        // Documents instead. Quote only the path, which Explorer understands.
+        use std::os::windows::process::CommandExt;
+        std::process::Command::new("explorer").raw_arg(format!("/select,\"{}\"", p.display())).spawn()?;
     }
     #[cfg(target_os = "macos")]
     {

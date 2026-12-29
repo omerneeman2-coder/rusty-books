@@ -84,16 +84,18 @@ function Shell() {
 
 /** Generate PDF covers and read PDF document info in the background, one at a time. */
 function usePdfEnrichment() {
-  const s = useStore();
+  const { books, refresh, readerBookId } = useStore();
   const busy = useRef(false);
   const failed = useRef(new Set<number>());
-  const reading = s.readerBookId != null;
+  const reading = readerBookId != null;
   useEffect(() => {
     if (busy.current || reading) return;
-    const next = s.books.find((b) => b.format === "pdf" && b.needsEnrich && !failed.current.has(b.id));
+    const next = books.find((b) => b.format === "pdf" && b.needsEnrich && !failed.current.has(b.id));
     if (!next) return;
     busy.current = true;
+    let started = false;
     const t = setTimeout(async () => {
+      started = true;
       try {
         const { enrichPdf } = await import("./reader/pdf");
         await enrichPdf(next);
@@ -101,14 +103,18 @@ function usePdfEnrichment() {
         failed.current.add(next.id);
       } finally {
         busy.current = false;
-        await s.refresh();
+        await refresh();
       }
     }, 150);
     return () => {
-      clearTimeout(t);
-      busy.current = false;
+      // Free the slot only if the work never started. A running enrichment frees it itself when it
+      // ends; freeing it here let a re-render start the same PDF again while the first was still running.
+      if (!started) {
+        clearTimeout(t);
+        busy.current = false;
+      }
     };
-  }, [s.books, reading, s]);
+  }, [books, reading, refresh]);
 }
 
 export default function App() {
